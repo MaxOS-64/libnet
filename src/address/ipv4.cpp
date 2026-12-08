@@ -113,6 +113,15 @@ mac_t IPV4AddressResolver::query_address(ipv4_address_t address) {
 
 }
 
+
+/**
+ * @brief Get the MAC address from an IP via ARP.
+ *
+ * @param address The IP address to get the MAC address from.
+ * @return The MAC address of the IP address.
+ *
+ * @todo Also, should yield the user code
+ */
 mac_t IPV4AddressResolver::resolve(ipv4_address_t address) {
 
 	// Check if cached
@@ -128,6 +137,13 @@ mac_t IPV4AddressResolver::resolve(ipv4_address_t address) {
 
 }
 
+
+/**
+ * @brief store a mapping of an IP address to a MAC address.
+ *
+ * @param address The IP address.
+ * @param mac The MAC address.
+ */
 void IPV4AddressResolver::store(ipv4_address_t address, mac_t mac) {
 	m_address_cache.push_back(address, mac);
 }

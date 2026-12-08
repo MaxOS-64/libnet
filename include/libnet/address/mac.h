@@ -19,7 +19,7 @@ namespace LibNet::address {
             uint64_t m_raw_address;
 
         public:
-            MediaAccessControlAddress(uint64_t address_raw_host);
+            MediaAccessControlAddress(uint64_t address_raw_host = 0);
             MediaAccessControlAddress(uint8_t digit1, uint8_t digit2, uint8_t digit3, uint8_t digit4, uint8_t digit5, uint8_t digit6);
             ~MediaAccessControlAddress();
 

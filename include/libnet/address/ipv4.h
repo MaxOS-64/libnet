@@ -11,6 +11,7 @@
 #include <libcommon/assert.h>
 #include <libcommon/string.h>
 #include <libcommon/macros.h>
+#include <libkpi/processes/thread.h>
 
 namespace LibNet::address {
 
@@ -25,7 +26,7 @@ namespace LibNet::address {
     		uint8_t get_octect(uint8_t num);
 
         public:
-            InternetProtocolAddressVersion4(uint32_t address_raw_host);
+            InternetProtocolAddressVersion4(uint32_t address_raw_host = 0);
             InternetProtocolAddressVersion4(MaxOS::string address);
             InternetProtocolAddressVersion4(uint8_t octet0, uint8_t octet1, uint8_t octet2, uint8_t octet3);
 
@@ -50,7 +51,7 @@ namespace LibNet::address {
     		Subnet parse(MaxOS::string subnet);
 
         public:
-            Subnet(MaxOS::string subnet);
+            Subnet(MaxOS::string subnet = 0);
             Subnet(ipv4_address_t network_address, uint8_t prefix_length);
 
             uint8_t prefix_length();
