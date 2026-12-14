@@ -131,8 +131,12 @@ mac_t IPV4AddressResolver::resolve(ipv4_address_t address) {
 
 	// Resolve the address
 	mac_t mac = query_address(address);
-	store(address, mac);
 
+    // No reply, dont cache
+    if (mac.raw_address() == 0)
+        return mac;
+
+	store(address, mac);
 	return mac;
 
 }
@@ -145,5 +149,5 @@ mac_t IPV4AddressResolver::resolve(ipv4_address_t address) {
  * @param mac The MAC address.
  */
 void IPV4AddressResolver::store(ipv4_address_t address, mac_t mac) {
-	m_address_cache.push_back(address, mac);
+	m_address_cache.insert(address, mac);
 }
