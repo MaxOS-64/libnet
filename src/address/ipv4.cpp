@@ -85,6 +85,12 @@ Subnet Subnet::parse(string subnet) {
 	};
 }
 
+Subnet::Subnet()
+: m_network_address(0),
+  m_prefix_length(0)
+{
+}
+
 uint8_t Subnet::prefix_length() {
 	return m_prefix_length;
 }

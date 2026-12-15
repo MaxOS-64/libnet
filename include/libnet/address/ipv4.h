@@ -51,7 +51,8 @@ namespace LibNet::address {
     		Subnet parse(MaxOS::string subnet);
 
         public:
-            Subnet(MaxOS::string subnet = 0);
+            Subnet();
+            Subnet(MaxOS::string subnet);
             Subnet(ipv4_address_t network_address, uint8_t prefix_length);
 
             uint8_t prefix_length();
