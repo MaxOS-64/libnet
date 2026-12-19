@@ -15,7 +15,7 @@
 
 namespace LibNet::address {
 
-    constexpr uint8_t IP_ADDRESS_BYTES = 6;
+    constexpr uint8_t IP_ADDRESS_BYTES = 4;
 
     class InternetProtocolAddressVersion4 {
 
